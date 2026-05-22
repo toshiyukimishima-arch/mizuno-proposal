@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIZUNO ランニングシューズ 比較チャート</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+  :root{--blue:#003087;--red:#e4002b;--bg:#f5f4f0;--text:#1a1a1a;--muted:#666;--border:#e0ddd8;--race:#e4002b;--daily:#2563eb;--trail:#16a34a;--easy:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);}
+  header{background:var(--blue);color:white;padding:20px 28px;display:flex;align-items:flex-end;gap:16px;border-bottom:4px solid var(--red);}
+  .logo{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:3px;line-height:1;}
+  .logo span{color:var(--red);}
+  .hsub{font-size:11px;letter-spacing:2px;opacity:.7;text-transform:uppercase;padding-bottom:5px;}
+  .tab-bar{display:flex;background:white;border-bottom:2px solid var(--border);padding:0 24px;}
+  .tab-btn{padding:10px 20px;font-size:12px;font-weight:600;letter-spacing:.5px;border:none;background:transparent;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s;}
+  .tab-btn.active{color:var(--blue);border-bottom-color:var(--blue);}
+  .tab-btn:hover:not(.active){color:var(--text);}
+  .legend{display:flex;gap:16px;align-items:center;padding:10px 20px;background:white;border-bottom:1px solid var(--border);font-size:11px;flex-wrap:wrap;}
+  .legend-item{display:flex;align-items:center;gap:5px;}
+  .panel{height:calc(100vh - 130px);overflow:auto;}
+  table{border-collapse:collapse;width:100%;min-width:1400px;font-size:12px;}
+  thead th{background:var(--blue);color:white;font-weight:600;font-size:10px;letter-spacing:.5px;padding:9px 10px;text-align:center;white-space:nowrap;border-right:1px solid rgba(255,255,255,.12);position:sticky;top:0;z-index:10;}
+  thead th:first-child{text-align:left;min-width:180px;background:#001f5c;position:sticky;left:0;z-index:20;}
+  thead th.ga{background:#00246e;} thead th.gb{background:#1a1a3a;} thead th.gc{background:#0d2d4a;}
+  tbody tr{border-bottom:1px solid var(--border);transition:background .1s;}
+  tbody tr:hover{background:#eef2ff;}
+  td{padding:9px 10px;text-align:center;border-right:1px solid var(--border);vertical-align:top;white-space:nowrap;}
+  td:first-child{text-align:left;position:sticky;left:0;background:white;z-index:5;min-width:180px;white-space:normal;}
+  tbody tr:hover td:first-child{background:#eef2ff;}
+  .sn{font-weight:700;font-size:12px;color:var(--blue);display:block;line-height:1.3;}
+  .ss{font-size:10px;color:var(--muted);display:block;margin-top:2px;}
+  .tag{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:700;color:white;}
+  .tag-race{background:var(--race);} .tag-daily{background:var(--daily);} .tag-trail{background:var(--trail);} .tag-easy{background:var(--easy);}
+  .bw{display:flex;align-items:center;gap:5px;justify-content:center;}
+  .bo{width:44px;height:5px;background:#e8e8e8;border-radius:3px;overflow:hidden;flex-shrink:0;}
+  .bi{height:100%;border-radius:3px;}
+  .bb{background:linear-gradient(90deg,#003087,#2563eb);} .br{background:linear-gradient(90deg,#b91c1c,#e4002b);} .bg{background:linear-gradient(90deg,#15803d,#16a34a);} .bo2{background:linear-gradient(90deg,#b45309,#d97706);}
+  .bn{font-size:11px;font-weight:600;color:var(--muted);min-width:14px;}
+  .ck{color:#16a34a;font-weight:700;} .cx{color:#ccc;}
+  .pc{font-weight:700;color:var(--blue);}
+  .tc{text-align:left !important;white-space:normal !important;font-size:11px;line-height:1.55;color:#333;vertical-align:top;min-width:180px;max-width:240px;}
+  .tc-sm{min-width:150px;max-width:200px;}
+  .cards-wrap{padding:20px;}
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;}
+  .card{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .card-head{padding:14px 16px;background:#f8f9ff;border-bottom:1px solid var(--border);}
+  .card-name{font-weight:700;font-size:14px;color:var(--blue);}
+  .card-series{font-size:10px;color:var(--muted);margin-top:2px;}
+  .card-badges{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+  .badge{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;border:1px solid;}
+  .badge-b{background:#eef2ff;color:var(--blue);border-color:#c7d7ff;}
+  .badge-beg{background:#fef3c7;color:#92400e;border-color:#fcd34d;}
+  .badge-mid{background:#d1fae5;color:#065f46;border-color:#6ee7b7;}
+  .badge-adv{background:#fee2e2;color:#991b1b;border-color:#fca5a5;}
+  .badge-trl{background:#d1fae5;color:#065f46;border-color:#6ee7b7;}
+  .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:10px;}
+  .fl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+  .fv{font-size:12px;line-height:1.6;color:var(--text);}
+  .fv.hi{color:var(--blue);font-weight:600;}
+  .fv.sm{font-size:11px;color:#555;margin-top:2px;}
+  .hr{height:1px;background:var(--border);}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MIZUN<span>O</span></div>
+  <div class="hsub">ランニングシューズ 比較チャート — 構造化データ</div>
+</header>
+<div class="tab-bar">
+  <button class="tab-btn active" id="tab-matrix" onclick="switchTab('matrix')">▤ 比較マトリクス</button>
+  <button class="tab-btn" id="tab-cards" onclick="switchTab('cards')">◫ 詳細データカード</button>
+</div>
+<div class="legend">
+  <span style="font-weight:700;color:var(--muted);letter-spacing:1px;font-size:10px;text-transform:uppercase;">カテゴリ</span>
+  <span class="legend-item"><span class="tag tag-race">レース</span> サブ3〜レース専用</span>
+  <span class="legend-item"><span class="tag tag-daily">デイリー</span> 練習・長距離汎用</span>
+  <span class="legend-item"><span class="tag tag-easy">イージーラン</span> 初心者・サポート重視</span>
+  <span class="legend-item"><span class="tag tag-trail">トレイル</span> オフロード対応</span>
+  <span style="margin-left:auto;font-size:10px;color:var(--muted);">スコアはすべて 5点満点</span>
+</div>
+<div class="panel" id="panel">
+  <div id="viewMatrix">
+    <table>
+      <thead>
+        <tr>
+          <th>シューズ名</th>
+          <th class="ga">カテゴリ</th><th class="ga">推奨レベル</th>
+          <th class="gb">クッション</th><th class="gb">反発性</th><th class="gb">安定性</th>
+          <th class="gb">軽量性</th><th class="gb">耐久性</th><th class="gb">カーボン</th>
+          <th class="gb">ドロップ</th><th class="gb">スタック</th><th class="gb">重量</th>
+          <th class="gc">コンセプト・特徴</th>
+          <th class="gc">こんな人に向いている</th>
+          <th class="gc">使用シーン</th>
+          <th class="gc">技術・素材</th>
+          <th class="gc">注意点・デメリット</th>
+          <th class="gc">他モデルとの使い分け</th>
+          <th>参考価格</th>
+        </tr>
+      </thead>
+      <tbody id="shoeBody"></tbody>
+    </table>
+  </div>
+  <div id="viewCards" style="display:none;" class="cards-wrap">
+    <div class="cards-grid" id="shoeCards"></div>
+  </div>
+</div>
+<script>
+const shoes=[{id:'rebellion_pro3',name:'ウエーブリベリオン プロ 3',series:'WAVE REBELLION PRO 3',category:'race',categoryLabel:'レース',specs:{cushion:4,rebound:5,stability:3,lightweight:5,durability:2,carbon:true,drop:7,stack:'39/32',foam:'ENERZY CORE+（窒素注入型超高反発フォーム）',outsole:'X10カーボンラバー（前足部）',upper:'超軽量シームレスメッシュ',weight:'約200g',price:'¥30,800'},concept:'ミズノのフラッグシップレーシングシューズ。カーボンファイバープレートとENERZY CORE+フォームの組み合わせで最大の推進力を実現。ウェーブプレートとカーボンプレートのダブルプレート構造により、高い反発性と安定した推進軌道を両立する。',target_users:'• フルマラソンでサブ3〜サブ2:30を目指す上級ランナー\n• 5km・10kmのロードレース参戦者\n• スピードトレーニング（インターバル・テンポ走）を取り入れているランナー\n• 経験2〜3年以上で週40km以上走るランナー',use_scene:'• レース専用（フルマラソン・ハーフ・ロードレース）\n• スピードインターバルトレーニング\n• 本番前のテストラン\n※デイリー・ロング走には不向き（耐久性・コスト面）',technology:'• カーボンファイバープレート：地面反力を推進力に変換\n• ENERZY CORE+フォーム：窒素ガス注入による超軽量・超高反発素材\n• SMOOTH SPEED ASSIST：ロッカー形状底面で足首負荷を軽減\n• Xウェーブ構造：前足部の安定性と反発性をコントロール',caution:'• 耐久性が低く、レースや高強度練習限定での使用が前提\n• カーボンプレートの反発に適応するまで足・ふくらはぎへの負担大\n• 初心者・中級者には走りのフォームが崩れるリスクあり',comparison:'【リベリオン フラッシュ2との違い】プロ3はカーボン素材・フォームグレードが上位。価格差約6,600円分の性能差はトップランナーほど体感しやすい。\n【ネオビスタ フライとの違い】ネオビスタはデイリー兼用。プロ3はレース特化で耐久性を犠牲にして最大速度を追求。',tags:{level:['上級者','サブ3','サブ2.5','エリート'],notFor:['初心者','デイリー練習','ジョギング','膝痛持ち']}},{id:'rebellion_flash2',name:'ウエーブリベリオン フラッシュ 2',series:'WAVE REBELLION FLASH 2',category:'race',categoryLabel:'レース',specs:{cushion:4,rebound:5,stability:3,lightweight:4,durability:2,carbon:true,drop:7,stack:'40/33',foam:'ENERZY CORE（高反発発泡フォーム）',outsole:'X10カーボンラバー',upper:'軽量メッシュ',weight:'約215g',price:'¥24,200'},concept:'リベリオン プロ3の「弟分」にあたるカーボンレーシングモデル。プロ3ほどのプレミアムフォームではないが、同系統のカーボンプレート＋ロッカー構造を搭載し、サブ3.5前後のランナーが手を届かせやすい価格帯でレース性能を提供する。',target_users:'• フルマラソンでサブ3〜サブ3:30を目指す中〜上級ランナー\n• 初めてカーボンシューズに挑戦したいランナー\n• レース本番用シューズとして予算を抑えたい方\n• 週30〜40km走り込んでいる中級〜上級者',use_scene:'• フルマラソン・ハーフマラソンのレース本番\n• ペース走・テンポラン（レースペース練習）\n• ランニング大会のタイムアタック\n※ロング走の日常練習には耐久性の観点から不向き',technology:'• カーボンファイバープレート内蔵（プロ3と同系統）\n• ENERZY COREフォーム：高い反発性と適度なクッション性\n• SMOOTH SPEED ASSIST底面構造：スムーズな重心移動\n• プロ3比でスタック高が若干高め→クッション感がやや柔らか',caution:'• カーボンプレートによるふくらはぎ・アキレス腱への負荷\n• 耐久性は低め（レース・スピード練習専用が望ましい）\n• 初心者が突然使用するとフォームが崩れるリスクあり',comparison:'【リベリオン プロ3との違い】フォームグレードがやや下。一般的なランナーには性能差を感じにくく、コスパではフラッシュ2が優秀。\n【リベリオン ソニックとの違い】ソニックはカーボンなし。フラッシュ2のほうがレース特化度が高く推進力が大きい。',tags:{level:['中級者','上級者','サブ3','サブ3.5'],notFor:['初心者','ジョギング','デイリー練習']}},{id:'rebellion_sonic',name:'ウエーブリベリオン ソニック',series:'WAVE REBELLION SONIC',category:'race',categoryLabel:'レース',specs:{cushion:4,rebound:4,stability:4,lightweight:4,durability:3,carbon:false,drop:8,stack:'37/29',foam:'ENERZY（標準高反発フォーム）',outsole:'X10ラバー（踵部）',upper:'軽量メッシュ',weight:'約220g',price:'¥16,500'},concept:'カーボンプレートを搭載せず、ウェーブプレートとENERZYフォームの自然な反発力でスピードを引き出すレーシング〜スピード練習兼用シューズ。カーボン特有の「跳ね」感が苦手なランナーや、レースとトレーニングを1足で兼用したいランナーに適している。',target_users:'• フルマラソンでサブ3.5〜サブ4を目指すランナー\n• カーボンシューズが合わない・苦手なランナー\n• レース本番とスピード練習を1足で兼用したい方\n• 中級者でコストを抑えてレース性能を求める方',use_scene:'• ハーフ〜フルマラソンのレース本番\n• テンポラン・ペース走（レースペース〜閾値ペース）\n• ショートレース（5km・10km）\n• 週に2〜3回のスピード練習',technology:'• ENERZYフォーム：適度な反発とクッションのバランス\n• ウェーブプレート：カーボンなしでも自然な反発と推進力\n• SMOOTH SPEED ASSIST構造（ソフト版）\n• カーボンモデルより重心がフラットで接地感が自然',caution:'• カーボンシューズほどの爆発的な推進力はない\n• フラッシュ2・プロ3と比べるとレース性能は劣る\n• 毎日使用するには耐久性がやや不足',comparison:'【フラッシュ2との違い】カーボンの有無が最大の差。自然な走り心地を好むならソニック、推進力最優先ならフラッシュ2。\n【ウエーブライダー29との使い分け】ソニックをレース・スピード練習用、ライダー29をジョグ・ロング走用として2足持ちが理想。',tags:{level:['中級者','サブ3.5','サブ4'],notFor:['初心者','デイリージョグ','ロング走']}},{id:'neovistafly',name:'ミズノ ネオビスタ フライ',series:'MIZUNO NEO VISTA FLY',category:'daily',categoryLabel:'デイリー',specs:{cushion:5,rebound:4,stability:3,lightweight:4,durability:4,carbon:false,drop:8,stack:'44/36',foam:'ENERZY CORE（前足部）+ ENERZY（踵部）',outsole:'X10ラバー',upper:'軽量エンジニアードメッシュ',weight:'約230g',price:'¥19,800'},concept:'高クッション×高反発を両立した次世代デイリーシューズ。厚底設計（スタック44mm）でありながら軽量性も確保し、長距離練習から大会まで幅広く対応できる「万能型」デイリーシューズ。',target_users:'• フルマラソン完走〜サブ4を目指す初中級〜中級ランナー\n• デイリートレーニングとレースを1足で兼用したい方\n• 長距離練習で足への負担を減らしたいランナー\n• 初めて厚底シューズを試したい中級者\n• 週20〜40km走る方',use_scene:'• デイリートレーニング全般（ジョグ〜ペース走）\n• ロング走（20km以上）\n• フルマラソン・ハーフのレース本番（完走〜サブ4ペース）\n• スピード練習以外のほとんどの場面で使用可能',technology:'• ENERZY COREフォーム前足部：高反発で走りを後押し\n• 厚底スタック構造（44mm/36mm）：長時間走でも疲労軽減\n• ロッカー形状：スムーズな重心移動\n• エンジニアードメッシュアッパー：足を包み込む自然なフィット感',caution:'• 厚底のため接地感が薄く、路面状況の把握がしにくい\n• 安定性は普通なので、足首が不安定なランナーには不向き\n• ライダー29と比べると「サポートされている」感が強め',comparison:'【ウエーブライダー29との違い】ネオビスタ フライは厚底・高反発でよりアクティブな走り。ライダー29は自然な走り感重視。\n【リベリオン フラッシュ2との使い分け】フラッシュ2をレース・スピード練習専用、ネオビスタ フライを普段の練習用として使い分ける2足構成が人気。',tags:{level:['初中級者','中級者','完走目標','サブ4'],notFor:['初心者（走り始め）','サブ3以上のレース']}},{id:'neozen',name:'ミズノ ネオゼン',series:'MIZUNO NEO ZEN',category:'daily',categoryLabel:'デイリー',specs:{cushion:5,rebound:4,stability:3,lightweight:3,durability:4,carbon:false,drop:8,stack:'41/33',foam:'ENERZY NXT（窒素注入次世代フォーム）',outsole:'X10ラバー',upper:'エンジニアードメッシュ（ワイドフィット設計）',weight:'約245g',price:'¥17,600'},concept:'「柔らかいのに反発する」をテーマにしたデイリーシューズ。ENERZY NXTフォームは踏み込んだ際の沈み込みと反発のバランスが絶妙で、長時間走っても疲れにくい。幅広設計で足の形を選ばず、多くのランナーにフィットする「疲れにくさ最優先」モデル。',target_users:'• フルマラソン完走〜サブ4.5を目指す初中級ランナー\n• 足幅が広め・甲高の方\n• 長い練習時間でも疲れにくいシューズを求めている方\n• 走り始めて半年〜1年程度の初中級者\n• 膝・腰に不安があり、クッション性を重視したい方',use_scene:'• デイリージョギング（5〜15km）\n• ロング走（疲労軽減のためのイージーペース）\n• 初めてのフルマラソン・ハーフマラソン完走\n• リカバリーラン（強度の低い練習の翌日など）',technology:'• ENERZY NXTフォーム：窒素ガス注入による軽量・高弾性。着地の衝撃を受け止めつつ自然にエネルギーを返す\n• ワイドラスト設計：足趾の開放感と自然な蹴り出しをサポート\n• ソフトヒールカウンター：着地時の踵の安定性を確保',caution:'• ネオビスタ フライより軽量性が低く、スピード走には不向き\n• 軟らかすぎると感じる上級ランナーも一定数いる\n• カーボンシューズと比べると推進力は控えめ',comparison:'【ネオビスタ フライとの違い】ネオゼンはよりゆったりとした走り心地重視。初中級者の普段使いならネオゼンが入門しやすい。\n【ウエーブスカイ8との違い】どちらも柔らかいが、ネオゼンのほうが反発力があり少し走りやすい。スカイ8は純粋な衝撃吸収重視。',tags:{level:['初心者','初中級者','完走目標','サブ4.5'],notFor:['スピード練習','サブ3.5以上のレース']}},{id:'waverider29',name:'ウエーブライダー 29',series:'WAVE RIDER 29',category:'daily',categoryLabel:'デイリー',specs:{cushion:4,rebound:3,stability:4,lightweight:3,durability:5,carbon:false,drop:12,stack:'36/24',foam:'ENERZY LITE（踵部）+ U4ic（前足部）',outsole:'X10ラバー（踵部）',upper:'エンジニアードメッシュ',weight:'約260g',price:'¥16,500'},concept:'ミズノを代表する30年以上のロングセラーモデル。「自然な走り感」「信頼できる安定性」「高い耐久性」の三拍子が揃った王道デイリーシューズ。ウェーブプレートによる独自の衝撃吸収・反発システムで、正しいフォームを維持しながら走れる万人向けの一足。',target_users:'• 走り始めて3〜6ヶ月以上、フォームが安定してきた初中級者\n• 「ロングセラーの信頼感」を求めるランナー\n• 自然な走り心地・路面を感じながら走りたい方\n• 週3〜5回コンスタントに走っているランナー\n• フルマラソン完走〜サブ4を目指す方',use_scene:'• デイリートレーニング全般（ジョグ〜ミドルペース走）\n• ロング走・LSD（Long Slow Distance）\n• レース（完走〜サブ4ペース）\n• 練習量が多いランナーのメインシューズ（耐久性が高いため）',technology:'• ウェーブプレート：独自のウェーブ形状で衝撃を分散・吸収しながら反発力も生む。ミズノ独自の技術\n• ENERZY LITEフォーム：軽量かつ適度なクッション性\n• 高いドロップ（12mm）：踵着地のランナーに自然なフィーリング\n• X10アウトソール：最も耐摩耗性の高いラバー採用',caution:'• ドロップ12mmは高め。フォアフット・ミッドフット走法には違和感が出る場合も\n• ネオシリーズと比べるとクッション量は控えめ\n• カーボンシューズに慣れたランナーには地味に感じることも',comparison:'【ネオゼンとの使い分け】ライダー29は自然な走り感と耐久性重視、ネオゼンはクッション・疲れにくさ重視。練習量が多いならライダー29の耐久性が光る。\n【リベリオン ソニックとの使い分け】ライダー29をジョグ・ロング走用、ソニックをスピード練習・レース用として2足持ちがスタンダード。',tags:{level:['初中級者','中級者','完走目標','サブ4'],notFor:['走り始め直後','フォアフット走法','スピードレース']}},{id:'wavesky8',name:'ウエーブスカイ 8',series:'WAVE SKY 8',category:'easy',categoryLabel:'イージーラン',specs:{cushion:5,rebound:2,stability:4,lightweight:2,durability:4,carbon:false,drop:10,stack:'40/30',foam:'ENERZY（踵部）+ U4ic（前足部）',outsole:'X10ラバー',upper:'ソフトエンジニアードメッシュ',weight:'約280g',price:'¥16,500'},concept:'ミズノのロードランニングシューズの中で最も高いクッション量を誇る「究極の衝撃吸収モデル」。走るたびに足・膝・腰への負担を最大限に軽減する設計。スピードより快適さ・安全さを最優先したいランナーのための一足。',target_users:'• ランニングを始めたばかりの真の初心者（走り始め1〜3ヶ月）\n• 膝・腰・足首に不安や痛みがあるランナー\n• 体重がやや重め（70kg以上）のランナー\n• ゆっくりジョギングを楽しみたい方（速さより健康目的）\n• フルマラソン初完走を目指すランナー',use_scene:'• 初心者のデイリージョギング（3〜10km）\n• リカバリーラン（疲労抜き目的のゆっくり走）\n• ウォーキング〜スロージョグ（ゆっくり長く走るLSD）\n• 足に痛みがある時期の練習継続',technology:'• ENERZYフォーム大容量搭載：ミズノ最大級のクッション量\n• U4icフォーム前足部：着地時の前足部のグラつきを抑制\n• ウェーブプレート（ソフトタイプ）：安定した着地をサポート\n• ソフトアッパー：足全体を優しく包むフィット感',caution:'• 反発性が低く、スピードを出したいランナーには不向き\n• 重量が重め（約280g）で、スピード練習や長距離レースには適さない\n• クッションが柔らかすぎてグラつく感覚が出る場合も',comparison:'【ウエーブインスパイア21との違い】スカイ8は純粋なクッション最優先、インスパイア21は安定性（オーバープロネーション矯正）に特化。フォームが崩れる自覚があればインスパイア21。\n【ネオゼンとの違い】ネオゼンのほうが反発力があり積極的に前に進める。スカイ8は完全に「守り」のシューズ。',tags:{level:['初心者','完走目標','健康ランナー'],notFor:['スピード練習','レース','サブ4以上の目標']}},{id:'waveinspire21',name:'ウエーブインスパイア 21',series:'WAVE INSPIRE 21',category:'easy',categoryLabel:'イージーラン',specs:{cushion:4,rebound:3,stability:5,lightweight:2,durability:4,carbon:false,drop:12,stack:'37/25',foam:'ENERZY（踵部）+ U4ic（前足部）',outsole:'X10ラバー（踵〜アーチ部）',upper:'エンジニアードメッシュ（サポート補強あり）',weight:'約275g',price:'¥16,500'},concept:'安定性に特化した「フォームサポートモデル」。オーバープロネーション（過回内：着地時に足首が内側に倒れ込む動き）を持つランナーをしっかり支え、ケガのリスクを低減する。走り始めや体重が重い方など、接地が安定しないランナーの「守護神」的存在。',target_users:'• オーバープロネーション（過回内）傾向のランナー\n• 走っているとフォームが崩れてきたり、着地がぐらつく方\n• 膝の内側・足首・すねに痛みが出やすい方\n• ランニングを始めて間もない、フォームが固まっていない初心者\n• 体重が重め（80kg以上）のランナー',use_scene:'• デイリージョギング・ロング走\n• フォーム安定化のためのトレーニング期間\n• オーバープロネーション矯正期間中の練習全般\n• リカバリーラン・ゆっくりペースの走り込み',technology:'• ウェーブプレート（広幅・安定タイプ）：踵〜アーチにかけて幅広く配置し、着地の横ブレを防止\n• ENERZY + U4icフォーム：2層構造で安定性とクッションを両立\n• 強化ミッドソール内側：オーバープロネーション抑制の核となる機能\n• 補強アッパー：足首まわりのサポート強化',caution:'• 重量が重め（約275g）でスピード走には不向き\n• 過矯正になる場合もあるため、専門店でのフォームチェックを推奨\n• 安定性に特化しているため、クッション感はスカイ8より劣る',comparison:'【ウエーブスカイ8との違い】スカイ8は衝撃吸収最優先、インスパイア21は安定性（プロネーション制御）最優先。足首が外側にブレる自覚があればインスパイア21が適切。\n【ウエーブライダー29との違い】ライダー29は中立タイプ。プロネーション傾向が強いならインスパイア21、特に問題なければライダー29でOK。',tags:{level:['初心者','初中級者','完走目標'],notFor:['スピード練習','レース','ニュートラルフット']}},{id:'neoaccera',name:'ミズノ ネオアッチェラ',series:'MIZUNO NEO ACCERA',category:'trail',categoryLabel:'トレイル',specs:{cushion:4,rebound:4,stability:3,lightweight:4,durability:3,carbon:false,drop:8,stack:'41/33',foam:'ENERZY NXT（窒素注入フォーム）',outsole:'Vibram Megagrip（ラグ高4mm）',upper:'軽量メッシュ（トレイル補強）',weight:'約250g',price:'¥22,000'},concept:'ミズノ初のトレイルスーパーシューズ。ロードのネオゼンで採用されたENERZY NXTフォームをトレイルに持ち込み、クッション性と推進力を大幅に向上。業界最高レベルのグリップ力を持つVibram Megagripアウトソールと組み合わせ、山岳レースでの高いパフォーマンスを実現。',target_users:'• トレイルレースに参戦する中〜上級トレイルランナー\n• UTMFやトレイルマラソンなどロングトレイルへの参加者\n• 高いクッション性を持つトレイルシューズを求めるランナー\n• ロードシューズに近い感覚でトレイルを走りたい方',use_scene:'• トレイルレース（ショート〜ウルトラ）\n• 山岳トレーニング（ハードトレイル・岩場・ぬかるみ）\n• 傾斜のきつい登りや下り\n• テクニカルなトレイルコース',technology:'• ENERZY NXTフォーム：軽量かつ高反発。山の登り下りでも脚のダメージを軽減\n• Vibram Megagrip：濡れた岩・ぬかるみで世界トップクラスのグリップ性能\n• ラグ高4mm：トレイル推進力と舗装路での走りやすさを両立\n• EVAロックプレート（前足部）：岩場での足裏保護',caution:'• アッパーの剛性がやや低く、テクニカルな岩場での安定感に課題との声も\n• 価格が高め（¥22,000）\n• ビギナートレイルランナーには接地感の薄さが不安になる場合も',comparison:'【ウエーブイブキ4との違い】ネオアッチェラはトレイルスーパーシューズでレース志向。イブキ4はトレイル入門者が安全に山道を走るための道具。\n【ロードのネオゼンとの使い分け】路面によってネオゼン（ロード）とネオアッチェラ（トレイル）を使い分けるのが理想。',tags:{level:['中級者','上級者','トレイルランナー'],notFor:['初心者','ロード専用','トレイル初体験']}},{id:'waveibuki4',name:'ウエーブイブキ 4',series:'WAVE IBUKI 4',category:'trail',categoryLabel:'トレイル',specs:{cushion:3,rebound:3,stability:4,lightweight:3,durability:4,carbon:false,drop:8,stack:'32/24',foam:'U4ic + AP+（オールラウンドフォーム）',outsole:'深溝ラグアウトソール（ミズノ独自）',upper:'耐久メッシュ（補強オーバーレイあり）',weight:'約270g',price:'¥13,200'},concept:'トレイルランニング入門者〜中級者のための「信頼できる相棒」。過度な機能より「安全に山を走れる」ことを重視した設計。適度な足場の保護機能と接地感を両立し、山道での走り方を学ぶ段階のランナーに最適。価格も手が届きやすく、最初のトレイルシューズとして定番。',target_users:'• トレイルランニングを初めて体験したい方・初心者\n• ハイキングをしていてランニングに移行したい方\n• 低山・整備されたトレイルを走り始めたい方\n• コストを抑えて最初のトレイルシューズを探している方\n• トレイルレース入門（5〜20km程度）に参加予定の方',use_scene:'• トレイルランニング入門（低山・ハイキングコース）\n• 整備されたトレイルコース（土・砂利・緩やかな岩場）\n• トレイルランニング大会の入門クラス（10〜20km）\n• ロードとトレイルが混在したコース',technology:'• U4icフォーム：軽量で適度なクッション性。山の傾斜でも安定した足場を提供\n• AP+フォーム前足部：着地衝撃と蹴り出しのバランスを調整\n• 深溝ラグアウトソール：泥・砂利・濡れた路面でのグリップ確保\n• オーバーレイ補強アッパー：岩や木の根によるダメージから足を保護\n• トゥガード（つま先保護）：岩場でのつま先の打撃を防止',caution:'• ネオアッチェラと比べるとクッション性・グリップ性能は劣る\n• テクニカルな上級コースや長距離ウルトラトレイルには不向き\n• 上達後はネオアッチェラへのアップグレードを推奨',comparison:'【ネオアッチェラとの違い】イブキ4は入門・安全重視、ネオアッチェラはレース性能重視。トレイル歴1年未満ならイブキ4からスタートが正解。\n【ロードシューズからの移行】ウエーブライダー29からトレイルに興味が出てきた方は、まずイブキ4で山道の走り方を習得するとよい。',tags:{level:['初心者','初中級者','トレイル入門'],notFor:['上級トレイルレース','テクニカルコース','ウルトラトレイル']}}];
+function bar(v,c){return`<div class="bw"><div class="bo"><div class="bi ${c}" style="width:${v/5*100}%"></div></div><span class="bn">${v}</span></div>`;}
+function renderTable(){const b=document.getElementById('shoeBody');shoes.forEach(s=>{const p=s.specs;const tr=document.createElement('tr');tr.innerHTML=`<td><span class="sn">${s.name}</span><span class="ss">${s.series}</span></td><td><span class="tag tag-${s.category}">${s.categoryLabel}</span></td><td style="font-size:11px;color:#444;">${s.tags.level.slice(0,2).join('・')}</td><td>${bar(p.cushion,'bb')}</td><td>${bar(p.rebound,'br')}</td><td>${bar(p.stability,'bg')}</td><td>${bar(p.lightweight,'bb')}</td><td>${bar(p.durability,'bo2')}</td><td>${p.carbon?'<span class="ck">✓</span>':'<span class="cx">—</span>'}</td><td>${p.drop}</td><td style="font-size:11px;">${p.stack}</td><td style="font-size:11px;white-space:nowrap;">${p.weight}</td><td class="tc">${s.concept}</td><td class="tc tc-sm">${s.target_users.replace(/\n/g,'<br>')}</td><td class="tc tc-sm">${s.use_scene.replace(/\n/g,'<br>')}</td><td class="tc tc-sm">${s.technology.replace(/\n/g,'<br>')}</td><td class="tc tc-sm">${s.caution.replace(/\n/g,'<br>')}</td><td class="tc">${s.comparison.replace(/\n/g,'<br>')}</td><td class="pc">${p.price}</td>`;b.appendChild(tr);});}
+function badgeCls(l){if(l.includes('初心者')||l.includes('入門'))return'badge-beg';if(l.includes('上級')||l.includes('サブ3')||l.includes('エリート'))return'badge-adv';if(l.includes('トレイル'))return'badge-trl';return'badge-mid';}
+function renderCards(){const g=document.getElementById('shoeCards');shoes.forEach(s=>{const p=s.specs;const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="card-head"><div class="card-name">${s.name}</div><div class="card-series">${s.series}</div><div class="card-badges"><span class="tag tag-${s.category}">${s.categoryLabel}</span>${s.tags.level.map(l=>`<span class="badge ${badgeCls(l)}">${l}</span>`).join('')}</div></div><div class="card-body"><div><div class="fl">コンセプト・特徴</div><div class="fv">${s.concept}</div></div><div class="hr"></div><div><div class="fl">こんな人に向いている</div><div class="fv">${s.target_users.replace(/\n/g,'<br>')}</div></div><div class="hr"></div><div><div class="fl">使用シーン</div><div class="fv">${s.use_scene.replace(/\n/g,'<br>')}</div></div><div class="hr"></div><div><div class="fl">技術・素材</div><div class="fv">${s.technology.replace(/\n/g,'<br>')}</div></div><div class="hr"></div><div><div class="fl">注意点・デメリット</div><div class="fv">${s.caution.replace(/\n/g,'<br>')}</div></div><div class="hr"></div><div><div class="fl">他モデルとの使い分け</div><div class="fv">${s.comparison.replace(/\n/g,'<br>')}</div></div><div class="hr"></div><div><div class="fl">スペック</div><div class="fv hi">${p.price} ／ ドロップ${p.drop}mm ／ ${p.weight} ／ カーボン${p.carbon?'あり':'なし'}</div><div class="fv sm">フォーム: ${p.foam}</div><div class="fv sm">アウトソール: ${p.outsole}</div><div class="fv sm">向いていない人・シーン: ${s.tags.notFor.join('、')}</div></div></div>`;g.appendChild(d);});}
+function switchTab(t){document.getElementById('tab-matrix').classList.toggle('active',t==='matrix');document.getElementById('tab-cards').classList.toggle('active',t==='cards');document.getElementById('viewMatrix').style.display=t==='matrix'?'':'none';document.getElementById('viewCards').style.display=t==='cards'?'':'none';}
+renderTable();renderCards();
+</script>
+</body>
+</html>
